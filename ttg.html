@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How Refinement Works - Mira’s KS Upgrade Planner</title>
+<meta name="description" content="Plan Kingshot TG6, TG7 and TG8 building upgrades: Truegold and Tempered Truegold costs, weekly refining and what you can afford today.">
+<meta name="theme-color" content="#4b3f8f">
+<link rel="icon" href="images/favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ttg.css">
+</head>
+<body data-page="ttg.html">
+<aside class="side" id="side"></aside>
+
+<main>
+  <p class="eyebrow above" id="today">#1584</p>
+  <header class="page-head scene-head">
+    <span class="scene" aria-hidden="true"><span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <h1>How Refinement Works</h1>
+    <p class="sub">Refining turns Truegold (TG) into Tempered Truegold (TTG). See how it works, or jump into the planner.</p>
+  </header>
+
+  <nav class="pick2" aria-label="Planner">
+    <a href="ttg-goal.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4h13l-3 4.5 3 4.5H5"/></svg><span><strong>Plan Ahead</strong><small>Saving for a prep day? See how much to refine each week.</small></span><i class="go" aria-hidden="true"></i></a>
+    <a href="ttg-today.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 12a4 4 0 108 0 4 4 0 10-8 0M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg><span><strong>Use Today</strong><small>Done refining? See what your TG and TTG can buy now.</small></span><i class="go" aria-hidden="true"></i></a>
+  </nav>
+
+  <section class="card refine" aria-labelledby="ref-h">
+    <h2 id="ref-h">The basics</h2>
+    <p class="note">Spread it over as many weeks as you can. Each extra week means smaller, cheaper Mondays and 7 more half-price refinements.</p>
+    <ul class="rules">
+      <li><i>100</i><span><b>100 a week</b>The count resets every Monday.</span></li>
+      <li class="half"><i>½</i><span><b>First one each day is half price</b>That’s up to 7 discounts a week.</span></li>
+      <li><i><img src="images/truegold.png" alt=""></i><span><b>20 to 160 TG each</b>The price goes up after every 20 in the week.</span></li>
+      <li><i><img src="images/temperedtruegold.png" alt=""></i><span><b>1 to 12 TTG each</b>Pricier refinements give a little more.</span></li>
+    </ul>
+  </section>
+
+  <details class="card refine ask">
+    <summary><h2>What are the cost tiers and odds?</h2><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <p class="note">Every 20 refinements in a week moves you up a tier. Each one costs more TG, with a chance at more TTG.</p>
+    <div class="odds-w" tabindex="0" role="region" aria-label="Cost tiers and odds"><table class="odds" id="odds"></table></div>
+    <ul class="pts">
+      <li><b>The lowest result is the most likely</b> in every tier. The big ones, up to 12 TTG, are 0.5% to 1.5% chances.</li>
+      <li><b>Average</b> is what you can expect over many refinements. <b>Shitty</b> is bad luck: about 75% of players do better over 20 refinements. <b>Guaranteed</b> is the least you can get.</li>
+    </ul>
+  </details>
+
+  <details class="card refine ask">
+    <summary><h2>Why do a big batch on Monday?</h2><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <p class="note">It uses up the cheap tiers first, so your daily half-price discount from Tuesday to Sunday goes to the most expensive tier you reach. Drag the slider to see it.</p>
+    <div class="slider"><label for="bs">Monday batch</label><input type="range" id="bs" min="1" max="94" value="40"><output id="bo" for="bs">×40</output></div>
+    <div class="legend wkl"><span><i></i>Monday batch</span><span><i class="hp"></i>1 a day, Tue to Sun (½ price)</span><span><i class="un"></i>Not used</span></div>
+    <div class="viz" id="chart" tabindex="0" role="img" aria-label="Bar chart of the price of each refinement in a week. Use the left and right arrow keys to look at each one."><div class="tip" id="tip"></div></div>
+    <dl class="ks" id="ks"></dl>
+    <ul class="pts">
+      <li><b>Daily refinements don’t reset the price.</b> They continue the week’s count, so after a ×40 Monday, Tuesday’s is #41 and costs half of 100 TG.</li>
+      <li><b>The biggest Monday batch is ×94.</b> That leaves 6 of the 100 for Tuesday to Sunday.</li>
+    </ul>
+  </details>
+
+  <footer>
+    <p class="credits">made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+<script src="ttg-refine.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Use Today - Mira’s KS Upgrade Planner</title>
+<meta name="description" content="See which Kingshot building upgrades you can afford today with your Truegold and Tempered Truegold.">
+<meta name="theme-color" content="#4b3f8f">
+<link rel="icon" href="images/favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ttg.css">
+</head>
+<body data-page="ttg-today.html">
+<aside class="side" id="side"></aside>
+
+<main>
+  <p class="eyebrow above" id="today">#1584</p>
+  <header class="page-head scene-head">
+    <span class="scene" aria-hidden="true"><span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <h1>Use Today</h1>
+    <p class="sub">See what you can upgrade today with the Truegold (TG) and Tempered Truegold (TTG) you already have.</p>
+  </header>
+
+<div class="wiz" id="wiz">
+<ol class="steps" id="steps"><li><button data-step="1"><i>1</i><span>TG/TTG</span></button></li><li><button data-step="2"><i>2</i><span>Levels</span></button></li><li><button data-step="3"><i>3</i><span>Upgrades</span></button></li><li><button data-step="4"><i>4</i><span>Your spend</span></button></li></ol>
+<section class="card" id="p1"><h2 tabindex="-1"><span class="step">1</span>What do you have now?</h2>
+<div class="row top"><div><label for="tgh"><img class="gi" src="images/truegold.png" alt="">TG you have now</label><input id="tgh" type="number" min="0" inputmode="numeric" value="0"></div><div><label for="tt"><img class="gi" src="images/temperedtruegold.png" alt="">TTG you have now</label><input id="tt" type="number" min="0" inputmode="numeric" value="0"></div></div>
+<div class="snav"><span class="note" id="need1">Every upgrade takes both TG and TTG, so fill in both to continue.</span><button class="cta" data-rel="1">Next: building levels</button></div></section>
+<section class="card" id="p2" hidden><h2 tabindex="-1"><span class="step">2</span>Where are you now?</h2>
+<div data-slot></div>
+<p class="note">TG5.1 means 1 of the 5 upgrades from TG5 to TG6 is done.</p>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: upgrades</button></div></section>
+<section class="card" id="p3" hidden><h2 tabindex="-1"><span class="step">3</span>What do you want to upgrade?</h2>
+<div id="none" class="note" style="margin:0"></div>
+<div id="some"><div class="fills"><span id="fl">Fill it for me:</span><div class="seg" role="group" aria-labelledby="fl"><button data-fill="tc">TC first</button><button data-fill="tr">Troops first</button><button data-fill="ch">Cheapest first</button></div><button class="lnk" id="clr">Clear all</button></div>
+<div class="tl wide left" id="left"></div>
+<div data-slot><div id="tw"><div class="w"><table class="stk" id="bt"></table></div><div class="ml" id="ml"></div></div></div>
+<p class="note" id="auto" role="status"></p>
+<p class="note">You can only pick levels you have enough for. Prerequisite buildings are added when an upgrade finishes a full level. <span class="dk">×</span><span class="phn">Reset</span> takes a building back to its current level, or to the lowest level your other upgrades need.</p></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><span class="note" id="need3">Pick at least one upgrade to continue.</span><button class="cta" data-rel="1">See my spend</button></div></section>
+<div id="p4" hidden><section class="card" id="res"></section>
+<div class="snav" style="margin:0 0 22px"><button class="bk" data-rel="-1">Back</button><button class="bk" data-step="2">Change my levels</button></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+  <footer>
+    <p class="credits">made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+<script src="ttg-today.js"></script>
+</body>
+</html>

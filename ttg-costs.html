@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RSS Cost Breakdown - Mira’s KS Upgrade Planner</title>
+<meta name="description" content="What every Kingshot building costs from TG6 to TG8: Truegold, Tempered Truegold, bread, wood, stone, iron and build time.">
+<meta name="theme-color" content="#4b3f8f">
+<link rel="icon" href="images/favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ttg.css">
+</head>
+<body data-page="ttg-costs.html">
+<aside class="side" id="side"></aside>
+
+<main>
+  <p class="eyebrow above" id="today">#1584</p>
+  <header class="page-head scene-head">
+    <span class="scene" aria-hidden="true"><span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <h1>RSS Cost Breakdown</h1>
+    <p class="sub">What each building needs and costs from TG6 to TG8. Each level covers all of its upgrade stages combined.</p>
+  </header>
+
+<div class="costs">
+<section class="card" id="chart">
+<div class="ch"><div><h2><img class="gi" src="images/truegold.png" alt="">Truegold chart</h2><p>Truegold and Tempered Truegold for every building, TG6 to TG8</p></div></div>
+<div class="leg"><span><i class="lg-path"></i>Needed to take the Town Center to the next level</span><span><img class="gi" src="images/truegold.png" alt="">Truegold</span><span><img class="gi" src="images/temperedtruegold.png" alt="">Tempered Truegold</span></div>
+<div class="w cw"><table class="tgc" id="tgc"></table></div>
+</section>
+
+<section class="card" id="all">
+<div class="ch"><div><h2>All buildings</h2><p>Prerequisites and cost for each level. Every building also needs its own previous level. Tap a level to open it.</p></div></div>
+<div id="tiers"></div>
+<div class="grand" id="grand"></div>
+<p class="note">The Town Center sets the cap: no other building can be a higher TG level than it. Troop buildings, the Embassy, Infirmary and War Academy need the Town Center at the same level, and the Command Center needs the Embassy at the same level.</p>
+</section>
+
+<section class="card" id="tc">
+<div class="ch"><div><h2>Other resources, per building</h2><p>Each building costs these resources, plus its Truegold and TTG above, for each level, all upgrade stages combined</p></div></div>
+<div class="w"><table class="stk" id="tcr"></table></div>
+<p class="note">Power is the power once the level is finished. Time is total build time before any speedups or boosts.</p>
+</section>
+</div>
+
+  <footer>
+    <p class="credits">made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+<script src="ttg-costs.js"></script>
+</body>
+</html>

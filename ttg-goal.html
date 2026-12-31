@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Plan Ahead - Mira’s KS Upgrade Planner</title>
+<meta name="description" content="See how much Truegold to refine each week to reach your Kingshot building goal by prep day.">
+<meta name="theme-color" content="#4b3f8f">
+<link rel="icon" href="images/favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="ttg.css">
+</head>
+<body data-page="ttg-goal.html">
+<aside class="side" id="side"></aside>
+
+<main>
+  <p class="eyebrow above" id="today">#1584</p>
+  <header class="page-head scene-head">
+    <span class="scene" aria-hidden="true"><span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <h1>Plan Ahead</h1>
+    <p class="sub">Set where your buildings are, where you want them and your prep day. See the TG, TTG and weekly refining it takes.</p>
+  </header>
+
+<div class="wiz">
+<section class="card" id="s0"><h2 tabindex="-1">How do you want to plan?</h2>
+<div class="how"><button data-how="know"><b>I know my goals</b><span>Set the level you want for each building, then pick your prep day.</span></button><button data-how="help"><b>Mira, hold my hand</b><span>Enter your current levels and pick from ready-made goals. Prerequisites and dates are worked out for you.</span></button></div></section>
+<ol class="steps" id="steps" hidden><li><button data-step="1"><i>1</i><span>Levels</span></button></li><li><button data-step="2"><i>2</i><span>Start</span></button></li><li><button data-step="3"><i>3</i><span>Goal date</span></button></li><li><button data-step="4"><i>4</i><span>Your plan</span></button></li><li><button data-step="5"><i>5</i><span></span></button></li><li><button data-step="6"><i>6</i><span></span></button></li><li hidden><button data-step="7"><i>7</i><span></span></button></li></ol>
+<section class="card" id="sa" hidden><h2 tabindex="-1"><span class="step">1</span>What do you have now?</h2>
+<div class="row top"><div><label for="tgh"><img class="gi" src="images/truegold.png" alt="">TG you have now</label><input id="tgh" type="number" min="0" inputmode="numeric" value="0"></div><div><label for="tt"><img class="gi" src="images/temperedtruegold.png" alt="">TTG you have now</label><input id="tt" type="number" min="0" inputmode="numeric" value="0"></div></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: building levels</button></div></section>
+<section class="card" id="s1" hidden><h2 tabindex="-1"><span class="step">1</span><span id="h1t">Current and goal levels</span></h2>
+<p class="note help-only" style="margin:0 0 16px">Set where each building is right now. Next you’ll pick your luck and a start date, then a goal.</p>
+<div class="w"><table class="stk" id="bt"></table></div>
+<div class="ml" id="ml"></div>
+<p class="note" id="auto" role="status"></p>
+<p class="note">TG5.1 means 1 of the 5 upgrades from TG5 to TG6 is done.<span class="know-only"> Prerequisite buildings are added when a goal finishes a full level. <span class="dk">×</span><span class="phn">Clear goal</span> sets a goal back to its current level, or to the lowest level your other goals need.</span></p>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><span class="note" id="need">Set a goal above a current level to continue.</span><button class="cta" data-rel="1">Next: luck</button></div></section>
+<section class="card" id="sl" hidden><h2 tabindex="-1"><span class="step">3</span>How’s your luck?</h2>
+<p class="note" style="margin:0 0 14px">Each refinement gives a random amount of TTG. Pick what to plan for.</p>
+<input id="mode" type="hidden" value="av"><div class="how lk" id="lk" role="group" aria-label="Plan for"><button data-lk="av"><b>Average luck</b><span>The usual result over many refinements.</span><small><b>50th percentile bad luck</b>Worse than what about half of players get.</small></button><button data-lk="sh"><b>Shitty luck</b><span>A bit below average, so it plans a little more refining.</span><small><b>75th percentile bad luck</b>Worse than what about 75% of players get.</small></button><button data-lk="mn"><b>Guaranteed (worst case)</b><span>You only ever get the minimum TTG. Costs the most, but can’t fall short.</span><small><b>100th percentile bad luck</b>Nobody can do worse than this.</small></button></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: start date</button></div></section>
+<section class="card" id="s2" hidden><h2 tabindex="-1"><span class="step">2</span>Start date</h2>
+<div class="row top strow"><div><div class="lbl" id="sdl">Start refining on</div><input id="sd" type="hidden"><div class="dp" id="dp" role="group" aria-labelledby="sdl"></div></div><div><div id="lfw" hidden><label for="lf">How many refinements do you have left this week?</label><input id="lf" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="0 to 100" aria-describedby="lfh"><p class="note" id="lfh">You get 100 a week, and it resets every Monday. Fill this in to continue.</p></div></div></div>
+<div class="warn" id="sdw" role="status"></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: goal date</button></div></section>
+<section class="card" id="s2h" hidden><h2 tabindex="-1"><span class="step">3</span>Pick a goal</h2>
+<p class="note" style="margin:0 0 14px">Each one shows the earliest prep day you could finish and what it costs by then. You can choose a later day next.</p>
+<div id="picks"></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">Next: goal date</button></div></section>
+<section class="card" id="s3" hidden><h2 tabindex="-1"><span class="step">3</span>Goal completion date</h2>
+<p class="note help-only" style="margin:0 0 14px">The earliest day that works is already picked. A later day usually costs less TG, because you refine less each week. This assumes <span id="lkt"></span>.</p>
+<div class="pdrow"><span>Prep day:</span><div class="seg" role="group" aria-label="Prep day"><button data-pd="0">Mon</button><button data-pd="1">Tue</button><button data-pd="4">Fri</button></div></div>
+<div id="cal"></div>
+<div class="legend"><span><i class="lg-rl"></i>Start day</span><span><i class="lg-pr"></i>Goal day</span><span><i class="lg-pk"></i>Other prep days</span><span><i class="lg-q">×N</i>Refinements that day</span></div>
+<div class="fit" id="fit" role="status"></div>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="cta" data-rel="1">See my plan</button></div></section>
+<div id="s4" hidden>
+<section class="card" id="res"></section>
+<section class="card" id="weeks" hidden><h2>Week by week</h2><div id="wt"></div>
+<p class="note">Assumes you haven’t refined yet on your start day, and that everything is spent on your goal date. Up to 100 refinements a week; the first each day is half price. TTG amounts are estimates unless you plan for Guaranteed.</p></section>
+<div class="snav"><button class="bk" data-rel="-1">Back</button><button class="bk" data-step="2">Change my levels</button></div>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+  <footer>
+    <p class="credits">made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></p>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+<script src="ttg-goal.js"></script>
+</body>
+</html>

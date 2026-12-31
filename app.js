@@ -45,18 +45,29 @@ const planSteps = () => {
 const ICONS = {
   home: "M4 11l8-7 8 7v8a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z",
   masters: "M9 11a3.5 3.5 0 100-7 3.5 3.5 0 000 7M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 010 6M17.5 14.5c2.2.8 3.5 2.8 3.5 5.5",
+  building: "M4 21V6h3v3h3V6h4v3h3V6h3v15zM10 21v-4a2 2 0 014 0v4",
+  calc: "M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6a1 1 0 01-1-1V4a1 1 0 011-1M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16.5h.01M12 16.5h.01M15.5 16.5h.01",
+  ask: "M12 3a9 9 0 100 18 9 9 0 000-18M9.5 9.5a2.5 2.5 0 114 2c-.9.7-1.5 1.2-1.5 2.2M12 16.8h.01",
   guide: "M7 4h11v13a3 3 0 01-3 3H6a2 2 0 01-2-2v-1h8v1a2 2 0 002 2M7 4a2 2 0 00-2 2v11M10 9h5M10 13h5",
   sim: "M4 4v16h16M8 15l3-4 3 2 5-7M15 6h4v4",
   out: "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5",
   menu: "M4 7h16M4 12h16M4 17h16"
 };
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[k]}"/></svg>`;
-const PAGES = [["index.html", "Home", "home"], ["masters.html", "Masters", "masters"]];
+const here = document.body.dataset.page;
+const PAGES = [ // [page, name, icon, heading above it, links under it]; no page = just a label
+  ["index.html", "Home", "home"],
+  ["masters.html", "Planner", "masters", "Masters"],
+  ["", "Planner", "calc", "TTG Buildings", [["ttg-goal.html", "Plan Ahead"], ["ttg-today.html", "Use Today"]]],
+  ["ttg.html", "Explanation", "ask"],
+  ["ttg-costs.html", "RSS Cost Breakdown", "building"]
+];
+const link = (h, t) => `<a href="${h}" ${here === h ? 'aria-current="page"' : ""}>${t}</a>`;
 const LINKS = [["https://mirakingshot.github.io/ks-value-guide/", "Mira’s Value Guide", "guide"], ["https://mirakingshot.github.io/eventsim/", "Mira’s Value Sim", "sim"], ["https://mirakingshot.github.io/", "My other projects", "out"]];
 $("side").innerHTML = `
-  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3l11 8-11 18L5 11z" fill="#e2a93c"/><path d="M5 11h22L16 29z" fill="#5d47a6"/><path d="M16 3l5 8H11z" fill="#fbdf9f"/></svg><span>Mira’s KS<small>Upgrade Planner</small></span></a>
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3L27 11L16 29L5 11z" fill="#b8741a"/><path d="M5 11L27 11L16 29z" fill="#ffdf9a"/><path d="M16 3L21 11L11 11z" fill="#e9ac40"/></svg><span>Mira’s KS<small>Upgrade Planner</small></span></a>
   <button type="button" class="menu-btn" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu">${svg("menu")}</button>
-  <nav id="links" class="links" aria-label="Pages">${PAGES.map(([h, t, i]) => `<a href="${h}" ${document.body.dataset.page === h ? 'aria-current="page"' : ""}>${svg(i)}${t}</a>`).join("")}<span class="gap"></span>${LINKS.map(([h, t, i]) => `<a class="ext" href="${h}" target="_blank" rel="noopener">${svg(i)}${t}</a>`).join("")}</nav>`;
+  <nav id="links" class="links" aria-label="Pages">${PAGES.map(([h, t, i, group, subs]) => `${group ? `<p>${group}</p>` : ""}${h ? link(h, svg(i) + t) : `<span class="label">${svg(i)}${t}</span>`}${subs ? `<span class="subs">${subs.map(s => link(...s)).join("")}</span>` : ""}`).join("")}<span class="gap"></span>${LINKS.map(([h, t, i]) => `<a class="ext" href="${h}" target="_blank" rel="noopener">${svg(i)}${t}</a>`).join("")}</nav>`;
 const setMenu = open => { $("side").classList.toggle("open", open); $("menu").setAttribute("aria-expanded", String(open)); };
 $("menu").addEventListener("click", () => setMenu(!$("side").classList.contains("open")));
 document.addEventListener("click", e => { if (!e.target.closest("#menu")) setMenu(false); });
