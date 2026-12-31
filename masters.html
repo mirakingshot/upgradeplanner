@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Masters - Mira’s KS Upgrade Planner</title>
+<meta name="description" content="Plan Kingshot master upgrades: affinity, emblems, manuscripts and learning time for every relationship stage and skill.">
+<meta name="theme-color" content="#4b3f8f">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="masters.html">
+<aside class="side" id="side"></aside>
+
+<main>
+  <p class="eyebrow above" id="today">#1584</p>
+  <header class="page-head scene-head">
+    <span class="scene" aria-hidden="true"><span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <h1>Masters</h1>
+    <p class="sub">Set where each master is and where you want them. You get the full cost.</p>
+  </header>
+
+  <section class="glass" aria-labelledby="stock-h">
+    <h2 id="stock-h">What you have</h2>
+    <div id="stock" class="stock"></div>
+  </section>
+
+  <nav id="picker" class="picker" aria-label="Choose a master"></nav>
+  <section id="master" class="glass" aria-label="Selected master"></section>
+
+  <footer>
+    <button type="button" class="btn quiet" id="reset">Clear everything</button>
+    <p class="credits">made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></p>
+  </footer>
+</main>
+
+<div class="plan-pill" id="pill" hidden>
+  <button type="button" class="pp-head" id="pill-btn" aria-expanded="false" aria-controls="pill-more"><span id="pill-main"></span><span class="pp-chev" aria-hidden="true"></span></button>
+  <div class="pp-more" id="pill-more" role="region" aria-label="Your plan" hidden></div>
+</div>
+
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+<script src="masters.js"></script>
+</body>
+</html>

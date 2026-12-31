@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mira’s KS Upgrade Planner</title>
+<meta name="description" content="Plan your Kingshot upgrades: what they cost, what you are short of and which to do first.">
+<meta name="theme-color" content="#4b3f8f">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="index.html">
+<aside class="side" id="side"></aside>
+
+<main>
+  <header class="page-head">
+    <p class="eyebrow" id="today">#1584</p>
+    <h1 id="hello">Hello, Governor</h1>
+    <p class="sub">Plan your upgrades and see what they cost before you spend.</p>
+  </header>
+
+  <section class="welcome" aria-label="Welcome">
+    <img src="images/banner.webp" srcset="images/banner-small.webp 900w, images/banner.webp 1670w" sizes="(max-width:1080px) 100vw, 1240px" width="1670" height="942" alt="Mira’s KS Upgrade Planner: a white-haired knight in a dandelion field at dusk, looking out at a castle town">
+    <span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  </section>
+  <section class="glass plan-card" aria-labelledby="masters-h">
+    <div class="plan-head"><h2 id="masters-h">Masters</h2><a class="btn" href="masters.html">Open Masters</a></div>
+    <div id="masters-plan"></div>
+  </section>
+
+  <footer><p class="credits">made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></p></footer>
+</main>
+
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+<script src="home.js"></script>
+<script src="banner.js"></script>
+</body>
+</html>
