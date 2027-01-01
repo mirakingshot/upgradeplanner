@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Masters Planner - Mira’s KS Upgrade Planner</title>
+<meta name="description" content="Plan Kingshot master upgrades: affinity, emblems, manuscripts and learning time for every relationship stage and skill.">
+<meta name="theme-color" content="#4b3f8f">
+<link rel="icon" href="images/favicon.png" sizes="48x48" type="image/png">
+<link rel="icon" href="images/favicon.svg" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preload" href="fonts/outfit-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="masters-edit.html">
+<aside class="side" id="side"></aside>
+
+<main>
+  <p class="eyebrow above" id="today">#1584</p>
+  <header class="page-head scene-head">
+    <span class="scene" aria-hidden="true"><span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+    <h1>Masters Planner</h1>
+    <p class="sub">Pick a master, then set where they are and where you want them.</p>
+  </header>
+
+  <nav id="picker" class="picker" aria-label="Choose a master"></nav>
+  <section id="master" class="glass" aria-label="Selected master"></section>
+
+  <footer>
+    <a class="btn quiet" href="masters.html">See your summary</a>
+    <p class="credits">made with love by <a href="https://mirakingshot.github.io/">Mira [238339221]</a></p>
+  </footer>
+</main>
+
+<div class="plan-pill" id="pill" hidden>
+  <button type="button" class="pp-head" id="pill-btn" aria-expanded="false" aria-controls="pill-more"><span id="pill-main"></span><span class="pp-chev" aria-hidden="true"></span></button>
+  <div class="pp-more" id="pill-more" role="region" aria-label="Your plan" hidden></div>
+</div>
+
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+<script src="masters.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Masters - Mira’s KS Upgrade Planner</title>
+<title>Masters Summary - Mira’s KS Upgrade Planner</title>
 <meta name="description" content="Plan Kingshot master upgrades: affinity, emblems, manuscripts and learning time for every relationship stage and skill.">
 <meta name="theme-color" content="#4b3f8f">
 <link rel="icon" href="images/favicon.png" sizes="48x48" type="image/png">
@@ -19,17 +19,24 @@
   <p class="eyebrow above" id="today">#1584</p>
   <header class="page-head scene-head">
     <span class="scene" aria-hidden="true"><span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
-    <h1>Masters</h1>
-    <p class="sub">Set where each master is and where you want them. You get the full cost.</p>
+    <h1>Masters Summary</h1>
+    <p class="sub">Add what you have and see what your master goals still need.</p>
   </header>
 
-  <section class="glass" aria-labelledby="stock-h">
-    <h2 id="stock-h">What you have</h2>
-    <div id="stock" class="stock"></div>
+  <div class="sum-top">
+    <section class="glass" aria-labelledby="stock-h">
+      <h2 id="stock-h">What you have</h2>
+      <div id="stock" class="stock"></div>
+    </section>
+    <section class="glass" aria-labelledby="need-h">
+      <h2 id="need-h">What you need</h2>
+      <div id="need"></div>
+    </section>
+  </div>
+  <section class="glass" aria-labelledby="mine-h">
+    <div class="plan-head"><h2 id="mine-h">Your masters</h2><a class="btn" href="masters-edit.html">Open planner</a></div>
+    <div id="mine"></div>
   </section>
-
-  <nav id="picker" class="picker" aria-label="Choose a master"></nav>
-  <section id="master" class="glass" aria-label="Selected master"></section>
 
   <footer>
     <button type="button" class="btn quiet" id="reset">Clear everything</button>
@@ -37,14 +44,9 @@
   </footer>
 </main>
 
-<div class="plan-pill" id="pill" hidden>
-  <button type="button" class="pp-head" id="pill-btn" aria-expanded="false" aria-controls="pill-more"><span id="pill-main"></span><span class="pp-chev" aria-hidden="true"></span></button>
-  <div class="pp-more" id="pill-more" role="region" aria-label="Your plan" hidden></div>
-</div>
-
 <script src="data.js"></script>
 <script src="planner.js"></script>
 <script src="app.js"></script>
-<script src="masters.js"></script>
+<script src="masters-summary.js"></script>
 </body>
 </html>

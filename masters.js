@@ -1,13 +1,4 @@
-// The Masters page. Saved plan and shared pieces are in app.js, the upgrade rules in planner.js
-const STOCK = [
-  ["manuscripts", "Master's Manuscripts", "mastermanuscript.png"],
-  ["emblems", "General Master Emblems", "generalmasteremblem.png"],
-  ["spices", "Elite Spices", "elitespice.png", "+1,000 affinity"],
-  ["goblets", "Silver Goblets", "goblet.png", "+100 affinity"],
-  ["horns", "Copper Horns", "copperhorn.png", "+10 affinity"],
-  ["speedups", "Learning speedups", "learningspeed.png", "in minutes"]
-];
-
+// The Masters Planner page: pick a master and set their relationship and skills. Your items and the totals are on the summary page, masters-summary.js. Saved plan and shared pieces are in app.js, the upgrade rules in planner.js
 const stepper = (key, label, value, text, min, max) => `
   <div class="stepper" role="group" aria-label="${label}">
     <button type="button" data-act="${key}" data-d="-1" data-k="${key}-" aria-label="${label}: down" ${value <= min ? "disabled" : ""}>−</button>
@@ -80,7 +71,7 @@ function drawSkills(m, p, g) {
         <div class="sk-name"><strong>${s.name}</strong><small>${s.does}</small>${now || to ? "" : `<small class="opens"><i aria-hidden="true">!</i><span>Opens at Lv ${levelFor(open)}, ${STAGES[open]}</span></small>`}</div>
         <div class="sk-lv">
           <div><span>Now</span>${stepper(`now${i}`, `${s.name}, level now`, now, now, stageOf(p.lv, p.adv) >= open ? 1 : 0, max)}</div>
-          <div class="${up ? "set" : ""}"><span>Goal</span>${stepper(`goal${i}`, `${s.name}, goal level`, to, to, floor, max)}</div></div>
+          <div class="${up ? "set" : ""}"><span>Goal</span>${stepper(`goal${i}`, `${s.name}, goal level`, to, to, floor, max)}<button type="button" class="sk-max" data-lvl="${i}" data-l="${max}" data-k="max${i}" aria-label="${s.name}: set the goal to the highest level, ${max}" ${to >= max ? "disabled" : ""}>Max</button></div></div>
         <div class="sk-xp">
           <label for="xp${i}" title="Learning XP earned since this level">XP</label><input id="xp${i}" data-in="xp" data-i="${i}" data-k="xp${i}" type="number" inputmode="numeric" min="0" value="${p.xp[i] || ""}" placeholder="${need ? 0 : ""}" aria-label="${s.name}, learning XP earned since this level" aria-describedby="xpn${i}" ${need ? "" : "disabled"}>
           <small id="xpn${i}" class="${ready > now ? "ok" : ""}">${xpNote}</small></div>
@@ -132,24 +123,13 @@ function drawMaster() {
     ${g.active ? "" : `<p class="sumline">Turn the dial or raise a skill goal to start a plan.</p>`}`;
 }
 
-/* ---- stock and totals ---- */
-function drawStock() {
-  $("stock").innerHTML = STOCK.map(([k, name, img, note]) => `
-    <label>${icon(img)}<span>${name}${note ? `<small>${note}</small>` : ""}</span>
-    <input type="number" inputmode="numeric" min="0" data-stock="${k}" data-k="stock-${k}" value="${state.stock[k] || ""}" placeholder="0"></label>`).join("");
-}
 /* ---- floating plan pill: the cost at a glance, tap for who it is for and what is missing ---- */
-// Days, hours and minutes, leaving out any that are zero
-const dhm = sec => { const min = Math.ceil(sec / 60); return [[Math.floor(min / 1440), "d"], [Math.floor(min % 1440 / 60), "h"], [min % 60, "m"]].filter(([n]) => n).map(([n, u]) => fmt(n) + u).join(" "); };
 function drawPill(steps) {
   $("pill").hidden = !steps.length;
   if (!steps.length) { openPill(false); return; }
-  const c = costOf(steps), miss = k => sum(steps.map(s => s.short[k])), wait = Math.max(0, c.xp - state.stock.speedups * 60);
-  // Always in this order. Affinity has no picture of its own, so it borrows the Elite Spice
-  const items = c => [["Emblems", "generalmasteremblem.png", c.emblems && fmt(c.emblems)], ["Affinity", "elitespice.png", c.affinity && fmt(c.affinity)],
-    ["Manuscripts", "mastermanuscript.png", c.manuscripts && fmt(c.manuscripts)], ["Learning", "learningspeed.png", c.xp && time(c.xp)]].filter(x => x[2]);
+  const c = costOf(steps);
   // Closed, it shows emblems and manuscripts. A plan that needs neither shows what it does need
-  const all = items(c), top = all.filter(([n]) => n === "Emblems" || n === "Manuscripts"), shown = top.length ? top : all;
+  const all = costItems(c), top = all.filter(([n]) => n === "Emblems" || n === "Manuscripts"), shown = top.length ? top : all;
   const main = shown.map(([, img, v]) => `<b><img src="images/${img}" alt="">${v}</b>`).join("") || "<b>Ready to upgrade</b>";
   if ($("pill-main").dataset.v !== main) {
     const first = !$("pill-main").dataset.v;
@@ -158,7 +138,7 @@ function drawPill(steps) {
     if (!first && !matchMedia("(prefers-reduced-motion: reduce)").matches) $("pill-main").animate([{ transform: "scale(1.12)", color: "#ffd98a" }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.23, 1, .32, 1)" });
   }
   const ids = state.order.filter(id => steps.some(s => s.id === id));
-  const m = miss("manuscripts"), e = miss("emblems"), a = miss("affinity");
+  const { Emblems: e, Affinity: a, Manuscripts: m, Learning: wait } = missing(steps);
   const short = { Emblems: e && `${fmt(e)} short`, Affinity: a && `${fmt(a)} short, about ${fmt(Math.ceil(a / 1000))} Elite Spices`, Manuscripts: m && `${fmt(m)} short`, Learning: wait && `${dhm(wait)} of speedups short` };
   $("pill-more").innerHTML = `<h2>Your plan</h2>
     ${all.map(([n, img, v]) => `<div class="pp-row">${icon(img)}<span>${n}</span><b>${v}</b><small class="${short[n] ? "short" : "ok"}">${short[n] || "Covered"}</small></div>`).join("")}
@@ -166,8 +146,9 @@ function drawPill(steps) {
     <ul>${ids.map(id => {
       const mm = byId[id], p = state.masters[id], g = goalOf(mm, p), on = id === state.sel;
       return `<li><button type="button" data-pick="${id}" data-k="plan-${id}" ${on ? 'aria-current="true"' : ""}>${bust(mm)}<span><strong>${mm.name}</strong><small>${planned(p, g)}</small></span></button>
-        ${on ? `<p class="pp-cost">${items(costOf(steps.filter(s => s.id === id))).map(([n, img, v]) => `<span><img src="images/${img}" alt="${n}"><b>${v}</b></span>`).join("") || "Nothing to pay"}</p>` : ""}</li>`;
-    }).join("")}</ul>`;
+        ${on ? `<p class="pp-cost">${costItems(costOf(steps.filter(s => s.id === id))).map(([n, img, v]) => `<span><img src="images/${img}" alt="${n}"><b>${v}</b></span>`).join("") || "Nothing to pay"}</p>` : ""}</li>`;
+    }).join("")}</ul>
+    <a class="btn" href="masters.html">See full summary</a>`;
 }
 function openPill(open) { $("pill-more").hidden = !open; $("pill-btn").setAttribute("aria-expanded", String(open)); }
 $("pill-btn").addEventListener("click", () => openPill($("pill-more").hidden));
@@ -178,20 +159,21 @@ document.addEventListener("click", e => {
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("pill-more").hidden) { openPill(false); $("pill-btn").focus(); } });
 
 /* ---- draw, keeping focus where it was ---- */
-function draw({ stock = false } = {}) {
+function draw({ keep = true } = {}) {
   const k = document.activeElement?.dataset?.k;
-  drawPicker(); drawMaster(); if (stock) drawStock(); drawPill(planSteps());
+  drawPicker(); drawMaster(); drawPill(planSteps());
   if (k) {
     let el = document.querySelector(`[data-k="${CSS.escape(k)}"]`);
     if (el?.disabled) el = k.startsWith("clear") ? document.querySelector(`[data-k="skill${skill}"]`) : el.parentElement.querySelector("button:not(:disabled)") || el;
     if (el && el !== document.activeElement) el.focus({ preventScroll: true });
   }
-  save();
+  if (keep) save();
 }
+redraw = () => draw({ keep: false });
 
 /* ---- events ---- */
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-pick],[data-skill],[data-clear],[data-rel],[data-side],[data-act],[data-lvl],[data-preset],#reset");
+  const t = e.target.closest("[data-pick],[data-skill],[data-clear],[data-rel],[data-side],[data-act],[data-lvl],[data-preset]");
   if (!t) return;
   const m = byId[state.sel], p = state.masters[m.id], d = t.dataset, g = goalOf(m, p);
   if (d.pick) { if (d.pick !== state.sel) skill = 0; state.sel = d.pick; history.replaceState(null, "", `#${d.pick}`); }
@@ -216,12 +198,8 @@ document.addEventListener("click", e => {
   else if (d.preset === "max") { p.goal = 100; p.goalAdv = true; p.skGoal = m.skills.map(s => s.man.length); }
   else if (d.preset === "clear") { p.goal = 0; p.skGoal = [0, 0, 0, 0]; }
   else if (d.preset === "fix") fixCombo(m, p);
-  else if (t.id === "reset") {
-    if (!confirm("Clear every master, goal and item count? This can't be undone.")) return;
-    localStorage.removeItem(KEY); state = load();
-  }
   const fromPill = d.pick && t.closest("#pill");
-  draw({ stock: !!t.id });
+  draw();
   if (fromPill) $("master").scrollIntoView();
 });
 // Turning the dial. Each move starts again from how the master was when picked up, so passing over a low level
@@ -270,8 +248,7 @@ document.addEventListener("pointerdown", () => { pressing = true; }, true);
 ["pointerup", "pointercancel"].forEach(ev => document.addEventListener(ev, () => { pressing = false; }, true));
 document.addEventListener("change", e => {
   const t = e.target, m = byId[state.sel], p = state.masters[m.id];
-  if (t.dataset.stock) state.stock[t.dataset.stock] = int(t.value, 1e9);
-  else if (t.dataset.in === "lv") setRel(m, p, "now", int(t.value, 100));
+  if (t.dataset.in === "lv") setRel(m, p, "now", int(t.value, 100));
   else if (t.dataset.in === "goal") setRel(m, p, "goal", int(t.value, 100));
   else if (t.dataset.in === "prog") p.prog = int(t.value, maxProg(m, p.lv));
   else if (t.dataset.in === "xp") p.xp[+t.dataset.i] = int(t.value, maxXp(m, p, +t.dataset.i));
@@ -282,8 +259,8 @@ document.addEventListener("change", e => {
   if (pressing) document.addEventListener("pointerup", later, { once: true }); else later();
 });
 
-// masters.html#wilson opens on Wilson
+// masters-edit.html#wilson opens on Wilson
 const fromLink = () => { const id = location.hash.slice(1); if (byId[id]) { if (id !== state.sel) skill = 0; state.sel = id; } };
 addEventListener("hashchange", () => { if (byId[location.hash.slice(1)]) { fromLink(); draw(); } });
 fromLink();
-draw({ stock: true });
+draw();

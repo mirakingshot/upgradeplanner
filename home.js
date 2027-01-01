@@ -7,7 +7,7 @@ function drawHome() {
   $("masters-plan").innerHTML = !ids.length ? `<p class="empty">Relationship levels and skills for all ten masters. Set a goal and your plan shows up here.</p>`
     : `<ul class="planned">${ids.map(id => {
       const m = byId[id], p = state.masters[id], g = goalOf(m, p);
-      return `<li><a href="masters.html#${id}">${bust(m)}<span><strong>${m.name}</strong><small>${planned(p, g)}</small></span></a></li>`;
+      return `<li><a href="masters-edit.html#${id}">${bust(m)}<span><strong>${m.name}</strong><small>${planned(p, g)}</small></span></a></li>`;
     }).join("")}</ul>
     <dl class="total">${line("Manuscripts", c.manuscripts && fmt(c.manuscripts))}${line("Emblems", c.emblems && fmt(c.emblems))}${line("Affinity", c.affinity && fmt(c.affinity))}${line("Learning", c.xp && time(c.xp))}</dl>`;
 }
