@@ -45,3 +45,54 @@ $("reset").addEventListener("click", () => {
   localStorage.removeItem(KEY); state = load(); redraw();
 });
 redraw();
+
+/* ---- save link: the packing itself is in plan-link.js ---- */
+const stored = (...keys) => { for (const k of keys) try { const v = JSON.parse(localStorage.getItem(k)); if (v) return v; } catch {} return null; };
+const packed = () => PlanLink.pack(state, stored("ks-ttg-goal", "tgMyGoal"), stored("ks-ttg-today", "tgUseToday"));
+const saveLink = () => `${location.href.split(/[?#]/)[0]}#plan=${packed()}`;
+const said = text => { $("keep-said").textContent = text; };
+async function copyLink() {
+  const url = saveLink();
+  try { await navigator.clipboard.writeText(url); $("keep-link").hidden = true; said("Link copied. Paste it somewhere you will find it again."); }
+  catch { // some in-app browsers block copying, so show the link to copy by hand
+    $("keep-link").hidden = false; $("keep-link").value = url; $("keep-link").focus(); $("keep-link").select(); said("Copy this link and keep it somewhere safe.");
+  }
+}
+// Phones get their own share menu first, with copying as the second choice
+if (navigator.share && matchMedia("(pointer: coarse)").matches) { $("share").hidden = false; $("copy").classList.add("quiet"); }
+$("copy").addEventListener("click", copyLink);
+$("share").addEventListener("click", async () => {
+  said("");
+  try { await navigator.share({ title: "My Kingshot upgrade plan", url: saveLink() }); } catch (e) { if (e.name !== "AbortError") copyLink(); }
+});
+
+// Opening a save link. It only replaces a plan that is already here after asking
+let waiting = null;
+const note = (title, text, buttons = "") => { $("from-link").innerHTML = `<div><h2>${title}</h2><p>${text}</p></div>${buttons}`; $("from-link").hidden = false; };
+const dropLink = () => { waiting = null; history.replaceState(null, "", location.pathname + location.search); };
+function usePlan({ plan, goal, today }) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({ sel: plan.order[0], ...plan }));
+    if (goal) localStorage.setItem("ks-ttg-goal", JSON.stringify(goal));
+    if (today) localStorage.setItem("ks-ttg-today", JSON.stringify(today));
+  } catch { note("Your plan could not be saved", "This browser is blocking saved data. Keep your link and open it in another browser."); return; }
+  state = load(); redraw(); dropLink();
+  note("Your plan is loaded", "It is saved in this browser again.", `<button type="button" class="btn quiet" data-link="close">Close</button>`);
+}
+function openLink() {
+  if (!location.hash.startsWith("#plan=")) return;
+  const text = location.hash.slice(6), got = PlanLink.unpack(text);
+  if (!got) { dropLink(); note("This save link is not complete", "Nothing was changed. Copy the whole link and open it again.", `<button type="button" class="btn quiet" data-link="close">Close</button>`); return; }
+  const mine = packed();
+  if (mine === text || mine === PlanLink.pack({ stock: blankStock(), masters: {}, order: [] })) { usePlan(got); return; }
+  waiting = got;
+  const names = got.plan.order.map(id => byId[id].name), has = [names.length ? names.join(", ") : "no master goals", got.goal || got.today ? "your TTG Buildings plan" : ""].filter(Boolean).join(" and ");
+  note("Load this saved plan?", `It has ${has}. Loading it replaces the plan saved in this browser.`, `<div class="keep-go"><button type="button" class="btn" data-link="load">Load saved plan</button><button type="button" class="btn quiet" data-link="keep">Keep current plan</button></div>`);
+}
+$("from-link").addEventListener("click", e => {
+  const what = e.target.closest("[data-link]")?.dataset.link;
+  if (what === "load" && waiting) usePlan(waiting);
+  else if (what) { dropLink(); $("from-link").hidden = true; }
+});
+addEventListener("hashchange", openLink);
+openLink();

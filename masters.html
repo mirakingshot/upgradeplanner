@@ -23,6 +23,7 @@
     <p class="sub">Add what you have and see what your master goals still need.</p>
   </header>
 
+  <section class="glass from-link" id="from-link" role="status" hidden></section>
   <div class="sum-top">
     <section class="glass" aria-labelledby="stock-h">
       <h2 id="stock-h">What you have</h2>
@@ -37,6 +38,13 @@
     <div class="plan-head"><h2 id="mine-h">Your masters</h2><a class="btn" href="masters-edit.html">Open planner</a></div>
     <div id="mine"></div>
   </section>
+  <section class="glass keep" aria-labelledby="keep-h">
+    <div><h2 id="keep-h">Save your plan</h2>
+      <p>Browsers can clear saved plans. Keep this link in your notes or Discord and open it to get everything back, on any device. Make a new one when your plan changes.</p></div>
+    <div class="keep-go"><button type="button" class="btn" id="share" hidden>Share save link</button><button type="button" class="btn" id="copy">Copy save link</button></div>
+    <p class="keep-said" id="keep-said" role="status"></p>
+    <input id="keep-link" type="text" readonly aria-label="Your save link" hidden>
+  </section>
 
   <footer>
     <button type="button" class="btn quiet" id="reset">Clear everything</button>
@@ -47,6 +55,7 @@
 <script src="data.js"></script>
 <script src="planner.js"></script>
 <script src="app.js"></script>
+<script src="plan-link.js"></script>
 <script src="masters-summary.js"></script>
 </body>
 </html>
