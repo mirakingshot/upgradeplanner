@@ -28,14 +28,13 @@
         <img src="images/banner.webp" srcset="images/banner-small.webp 900w, images/banner.webp 1670w" sizes="(max-width:1080px) 100vw, 920px" width="1670" height="942" alt="Mira’s KS Upgrade Planner: a white-haired knight in a dandelion field at dusk, looking out at a castle town">
         <span class="fireflies" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="seeds" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </section>
-      <section class="glass plan-card" aria-labelledby="masters-h">
-        <div class="plan-head"><h2 id="masters-h">Masters</h2><a class="btn" href="masters.html">Open Masters</a></div>
-        <div id="masters-plan"></div>
-      </section>
-      <section class="glass plan-card" aria-labelledby="ttg-h">
-        <div class="plan-head"><h2 id="ttg-h">TTG Buildings</h2><a class="btn" href="ttg.html">Open Buildings</a></div>
-        <div id="ttg-plan"></div>
-      </section>
+      <nav class="planners" aria-labelledby="planners-h">
+        <h2 id="planners-h">Planners</h2>
+        <div class="tiles">
+        <a class="tile" href="masters.html"><img src="images/tile-masters.webp" width="1080" height="720" alt=""><span class="plate">Masters<i></i><i></i><i></i><i></i></span></a>
+        <a class="tile" href="ttg-goal.html"><img src="images/tile-ttg.webp" width="1080" height="720" alt=""><span class="plate">TTG Buildings<i></i><i></i><i></i><i></i></span></a>
+        </div>
+      </nav>
     </div>
     <section class="glass when" id="when" aria-label="Event calendar"></section>
   </div>
@@ -46,9 +45,9 @@
 <script src="data.js"></script>
 <script src="planner.js"></script>
 <script src="app.js"></script>
-<script src="ttg-rules.js"></script>
 <script src="home.js"></script>
 <script src="countdown.js"></script>
+<script src="banner-fx.js"></script>
 <script src="banner.js"></script>
 </body>
 </html>

@@ -77,16 +77,8 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .picker [aria-pressed=true] small { color: #e5dcfb; }
 .flag { position: absolute; top: 8px; right: calc(50% - 27px); width: 10px; height: 10px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(124,82,5,.35); }
 
-/* ---- banner, home summary, totals and items ---- */
+/* ---- banner and items ---- */
 .plan-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-:is(#masters-plan, #ttg-plan) { margin-top: 8px; }
-.planned { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; margin: 0 -8px; padding: 0; }
-.planned a { display: flex; align-items: center; gap: 12px; padding: 7px 8px; border-radius: 16px; color: inherit; line-height: 1.25; text-decoration: none; }
-.planned a:hover { background: var(--glass-btn); box-shadow: var(--glass-btn-edge); }
-.planned .bust { width: 46px; height: 46px; }
-.planned strong { display: block; font-weight: 600; color: var(--title); }
-.planned small { font-size: .86rem; color: var(--mute); }
-#masters-plan .total { margin: 14px 0 0; padding-top: 16px; border-top: 1px solid var(--line); }
 a.btn { display: grid; place-items: center; text-decoration: none; }
 .welcome { position: relative; overflow: hidden; border-radius: 30px; box-shadow: 0 14px 32px rgba(56,38,104,.28); }
 .welcome img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: cover; object-position: 50% 35%; }
@@ -126,9 +118,54 @@ a.btn { display: grid; place-items: center; text-decoration: none; }
 .fly { position: absolute; width: clamp(17px, 3.2cqw, 34px); aspect-ratio: 1; }
 @keyframes sway { from { transform: rotate(-2.2deg); } to { transform: rotate(3deg); } }
 
+/* The living banner (banner-fx.js), lined up with how the painting is cropped: 35% matches its object-position */
+.fx { position: absolute; left: 0; top: 35%; width: 100%; aspect-ratio: 1670/942; transform: translateY(-35%); overflow: visible; pointer-events: none; stroke: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.fx-hit { pointer-events: all; cursor: pointer; fill: transparent; }
+.fx-lids, .fx-joy { opacity: 0; }
+.fx-lids { animation: fx-blink 5.3s linear infinite; }
+.fx.happy .fx-lids { opacity: 0; animation: none; } .fx.happy .fx-joy { opacity: 1; }
+.fx-win { opacity: 0; animation: fx-lit 1.2s var(--d) ease-out forwards, fx-flicker var(--t) calc(var(--d) + 1.2s) ease-in-out infinite alternate; }
+.fx-flag { transform-box: fill-box; transform-origin: 0 50%; animation: fx-flag 1.4s ease-in-out var(--d) infinite alternate; }
+.fx-shoot { opacity: 0; animation: fx-shoot 26s 4s linear infinite; }
+@keyframes fx-blink { 0%, 93.9%, 97.1%, 100% { opacity: 0; } 94.5%, 96.6% { opacity: 1; } }
+@keyframes fx-lit { 30% { opacity: .9; } 45% { opacity: .35; } 100% { opacity: 1; } }
+@keyframes fx-flicker { from { opacity: 1; } to { opacity: .68; } }
+@keyframes fx-flag { from { transform: skewY(7deg) scaleX(1.04); } to { transform: skewY(-9deg) scaleX(.88); } }
+@keyframes fx-shoot { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } .7% { opacity: 1; } 2.4% { opacity: 1; } 3.6%, 100% { opacity: 0; transform: translate(-350px, 140px) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .fx * { animation: none !important; } .fx-win { opacity: 1; } }
+
 /* ---- home: the banner and plan on the left, the event calendar on the right ---- */
 .board { display: grid; grid-template-columns: minmax(0, 1fr) 330px; align-items: start; gap: 26px; margin-bottom: 24px; }
 .board-main { display: grid; gap: 24px; }
+/* the two planners as picture tiles */
+.planners h2 { margin: 0 4px 12px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.tile { container-type: inline-size; position: relative; display: block; padding-bottom: 20px; border-radius: 24px; transition: transform .18s var(--ease); }
+.tile img { display: block; width: 100%; height: auto; aspect-ratio: 15/8; object-fit: cover; object-position: top; border-radius: 24px; box-shadow: 0 10px 24px rgba(56,38,104,.24); }
+.tile:active { transform: scale(.985); }
+/* the name is a gold-edged plate like the banner's sign. Its first background layer is the gleam, parked off to the left */
+.plate { --spring: cubic-bezier(.34, 1.7, .5, 1); position: absolute; left: 50%; bottom: 0; translate: -50%; padding: .55em 1.25em .62em; border-radius: 99px; color: #ffe3ae; font-size: clamp(.92rem, 6.2cqw, 1.2rem); font-weight: 700; line-height: 1.15; white-space: nowrap;
+  background: linear-gradient(105deg, transparent 42%, rgba(255,200,120,.36) 50%, transparent 58%) 130% 0 / 300% 100% no-repeat, linear-gradient(#63407f, #472a66);
+  box-shadow: inset 0 0 0 1.5px #e9b673, 0 0 0 3px #3a2152, 0 9px 18px rgba(40,20,70,.34); transition: scale .35s var(--spring), box-shadow .3s; }
+.plate::before, .plate::after { content: ""; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: #f3c27c; rotate: 45deg; box-shadow: 0 0 0 2px #3a2152; transition: rotate .55s var(--spring), translate .4s var(--spring), background-color .3s; }
+.plate::before { left: -4px; } .plate::after { right: -4px; }
+/* four little stars that pop out of the plate */
+.plate i { position: absolute; z-index: 1; top: -12px; left: var(--x); width: var(--s); height: var(--s); opacity: 0; pointer-events: none; background: #ffdc86; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+.plate i:nth-child(1) { --x: 10%; --s: 19px; --to: -16px -24px; } .plate i:nth-child(2) { --x: 34%; --s: 13px; --to: -5px -36px; --d: .07s; }
+.plate i:nth-child(3) { --x: 62%; --s: 21px; --to: 5px -34px; --d: .03s; } .plate i:nth-child(4) { --x: 86%; --s: 15px; --to: 16px -24px; --d: .1s; }
+@keyframes plate-wiggle { 0%, 100% { rotate: 0deg; } 25% { rotate: -2.5deg; } 55% { rotate: 2deg; } 80% { rotate: -.8deg; } }
+@keyframes plate-gleam { from { background-position: 130% 0, 0 0; } to { background-position: -30% 0, 0 0; } }
+@keyframes plate-star { 0% { opacity: 0; scale: .2; translate: 0 4px; rotate: 0deg; } 35%, 60% { opacity: 1; scale: 1; } 100% { opacity: 0; scale: .5; translate: var(--to); rotate: 90deg; } }
+.tile:focus-visible .plate { scale: 1.07; }
+@media (hover: hover) {
+  .tile:hover .plate { scale: 1.07; box-shadow: inset 0 0 0 1.5px #ffd795, 0 0 0 3px #3a2152, 0 0 20px rgba(255,205,125,.5), 0 12px 22px rgba(40,20,70,.38); }
+  .tile:hover .plate::before { rotate: -135deg; translate: -4px; background: #ffe0a3; } .tile:hover .plate::after { rotate: 225deg; translate: 4px; background: #ffe0a3; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tile:hover .plate { animation: plate-wiggle .5s ease-out, plate-gleam .75s .08s ease-out; }
+  .tile:hover .plate i { animation: plate-star .8s var(--d, 0s) ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .tile, .plate, .plate::before, .plate::after { transition: none; } .tile:is(:hover, :focus-visible) .plate { scale: none; } }
 .when { display: grid; gap: 16px; padding: 16px; --soft: #f5f1fb; --up: -5px -5px 12px rgba(255,255,255,.95), 6px 8px 18px rgba(86,64,142,.2), inset 1px 1px 1px #fff; --in: inset 2px 3px 8px rgba(86,64,142,.18), inset -3px -3px 7px #fff; --gold: linear-gradient(150deg, #ffe7a8, #f6c462); --ember: linear-gradient(150deg, #ffd9b0, #f7955c); }
 .when ol, .when ul { list-style: none; margin: 0; padding: 0; } .when strong { display: block; color: var(--title); font-weight: 600; } .when small { display: block; color: var(--mute); font-size: .84rem; }
 /* the running event: a raised tile with the segmented arc from the skill tiles, one piece per day */
@@ -140,6 +177,7 @@ a.btn { display: grid; place-items: center; text-decoration: none; }
 .when .idle { padding: 13px 16px; border-radius: 22px; background: #ece5f6; box-shadow: var(--in); line-height: 1.35; } .when .idle strong { color: var(--mute); } .when .idle p { font-size: .94rem; } .when .idle b { color: var(--violet-d); }
 
 /* the calendar: the banner's evening sky, with a thin line under each event's days */
+.when .cal-h { margin: 4px 4px -4px; }
 .when .cal { padding: 15px 11px 13px; border-radius: 22px; background: linear-gradient(165deg, #43307f, #5a3f95 60%, #85569c); color: #efe9fb; box-shadow: 0 8px 20px rgba(56,38,104,.3), inset 0 0 0 1px rgba(255,255,255,.22); }
 .when .month + .month { margin-top: 15px; } .when .cal h3 { margin: 0 4px 6px; color: #ffe0a0; font-size: 1.2rem; line-height: 1.2; }
 .when :is(.dow, .week) { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; } .when .dow { color: #cfc2ee; font-size: .76rem; }
@@ -151,11 +189,6 @@ a.btn { display: grid; place-items: center; text-decoration: none; }
 .when .week p { display: flex; gap: 9px; padding: 0 5px; color: #f3eeff; font-size: .8rem; font-weight: 500; line-height: 20px; white-space: nowrap; } .when .week p b { font-weight: 600; } .when .week .wide { justify-content: space-between; } .when .week .right { justify-content: flex-end; }
 .when .week p.new { color: #ffe3a6; } .when .week p.fire { color: #ffc09a; font-weight: 600; }
 
-.total { display: grid; grid-template-columns: repeat(auto-fit, minmax(116px, 1fr)); gap: 14px 0; margin-top: 12px; }
-.tot { display: flex; flex-direction: column; padding: 0 14px; border-left: 1px solid var(--line); line-height: 1.3; }
-.tot:first-child { padding-left: 0; border: 0; }
-.tot :is(span, dt) { font-size: .88rem; color: var(--mute); }
-.tot :is(b, dd) { margin: 0; font-size: 1.3rem; font-weight: 700; color: var(--title); }
 .empty { color: var(--mute); }
 
 .stock { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px 30px; margin-top: 14px; }
@@ -448,11 +481,10 @@ footer a { color: var(--violet-d); }
   /* What is running now, then the plan, then the months */
   .board { gap: 18px; margin-bottom: 16px; }
   .board-main, .when { display: contents; }
-  .plan-card { order: 1; }
+  .planners { order: 1; } .tiles { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .when .cal-h { order: 2; margin: 0 4px -4px; }
   .when .cal { order: 2; columns: auto; padding: 16px 12px 14px; }
   .glass { padding: 20px 14px; border-radius: 24px; }
-  .total { grid-template-columns: 1fr 1fr; }
-  .tot, .tot:first-child { padding: 0 8px 0 0; border: 0; }
   .sum-top { gap: 16px; margin-bottom: 16px; }
   .need th, .need td { padding-left: 8px; } .need td { font-size: 1rem; } .need tbody th { font-size: .94rem; } .need tbody th span { gap: 8px; } .need .ico { width: 34px; height: 34px; padding: 5px; }
   .stock { grid-template-columns: 1fr; }

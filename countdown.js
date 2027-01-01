@@ -82,7 +82,7 @@ function calendarTile(events, now) {
     if (months.at(-1)?.name !== name) months.push({ name, weeks: "" });
     months.at(-1).weeks += weekRow(mon, here, now, w === WEEKS - 1);
   }
-  return `<section class="cal" aria-label="Next two months"><ul class="sr">${here.map(x => `<li>${x.name}, ${shortDay(x.at)}, ${whenIs(x, now)}</li>`).join("")}</ul>
+  return `<h2 class="cal-h" id="cal-h">Next 2 Months</h2><section class="cal" aria-labelledby="cal-h"><ul class="sr">${here.map(x => `<li>${x.name}, ${shortDay(x.at)}, ${whenIs(x, now)}</li>`).join("")}</ul>
     ${months.map(m => `<div class="month" aria-hidden="true"><h3>${m.name}</h3><div class="dow">${["M", "T", "W", "T", "F", "S", "S"].map(d => `<span>${d}</span>`).join("")}</div>${m.weeks}</div>`).join("")}</section>`;
 }
 function calendarHTML(now) {
