@@ -35,7 +35,7 @@ function eventsAt(now) {
 }
 function whenIs(x, now) {
   const days = Math.floor(x.at / DAY) - Math.floor(now / DAY);
-  return days > 1 ? `${days} days` : days === 1 ? "Tomorrow" : x.end - x.at > DAY ? "Now" : "Today";
+  return days > 1 ? `in ${days} days` : days === 1 ? "Tomorrow" : x.end - x.at > DAY ? "Now" : "Today";
 }
 const left = ms => { const m = Math.max(0, Math.ceil(ms / 6e4)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return d ? [`${d}d`, `${h}h`] : h ? [`${h}h`, `${m % 60}m`] : [`${m}m`]; };
 
@@ -53,28 +53,43 @@ function dayArc(r, now) {
   const piece = (a, b) => `M${at(a)}A78 78 0 ${b - a > 180 ? 1 : 0} 1 ${at(b)}`;
   return `<svg class="sk-arc" viewBox="0 0 200 200" aria-hidden="true"><path class="rim" d="${piece(135, 405)}"/>${Array.from({ length: r.days }, (_, i) => `<path class="${i < r.day ? "now" : r.battle && i === 5 ? "goal" : i === r.day ? "on" : ""}" d="${piece(135 + i * step + (i ? 1.6 : 0), 135 + (i + 1) * step - (i < r.days - 1 ? 1.6 : 0))}"/>`).join("")}<text x="100" y="${small ? 112 : 117}" font-size="46">${big}</text>${small ? `<text x="100" y="142">${small}</text>` : ""}</svg>`;
 }
-function monthTile(first, events, now, isFirst) {
-  const f = new Date(first), after = Date.UTC(f.getUTCFullYear(), f.getUTCMonth() + 1, 1), days = (after - first) / DAY, lead = (f.getUTCDay() + 6) % 7, today = Math.floor(now / DAY);
-  const rank = { fire: 0, new: 1, prep: 2, move: 3 }, look = { prep: "p", move: "t", new: "m", fire: "f" };
-  const cells = Array.from({ length: days }, (_, i) => {
-    const t = first + i * DAY, x = events.filter(e => t >= e.at && t < e.end).sort((a, b) => rank[a.kind] - rank[b.kind])[0], wd = (lead + i) % 7, cls = [t / DAY === today ? "today" : t / DAY < today ? "past" : ""];
-    if (x) {
-      const s = t === x.at || !wd || !i, e = t + DAY === x.end || wd === 6 || i === days - 1;
-      cls.push(look[x.kind], s && "a", e && "z", s && e && "solo", x.kind === "prep" && t === x.at + 5 * DAY && "battle");
-    }
-    return `<span class="${cls.filter(Boolean).join(" ")}">${i + 1}</span>`;
+// Nine weeks from the Monday of this week, in a block per month. A week belongs to the month its Sunday is in.
+// Each event is a line under its days with its name and how far off it is. Lines and names that would meet go a row lower
+const WEEKS = 9;
+function weekRow(mon, events, now, isLast) {
+  const today = Math.floor(now / DAY), month = new Date(mon + 6 * DAY).getUTCMonth(), here = events.filter(e => e.at < mon + 7 * DAY && e.end > mon);
+  const days = Array.from({ length: 7 }, (_, d) => {
+    const t = mon + d * DAY, cls = [t / DAY === today ? "today" : t / DAY < today || new Date(t).getUTCMonth() !== month ? "off" : "", here.some(e => e.kind === "prep" && t === e.at + 5 * DAY) ? "battle" : ""];
+    return `<span class="${cls.filter(Boolean).join(" ")}">${!d && new Date(t).getUTCMonth() !== month ? `<small>${inUTC(t, { month: "short" })}</small> ` : ""}${new Date(t).getUTCDate()}</span>`;
   }).join("");
-  // An event that began last month is listed under the first month shown, since that is where it still runs
-  const here = events.filter(e => (e.at >= first && e.at < after) || (isFirst && e.at < first && e.end > first));
-  return `<section class="cal"><h3>${inUTC(first, { month: "long" })}</h3><div class="grid7" aria-hidden="true">${["M", "T", "W", "T", "F", "S", "S"].map(d => `<em>${d}</em>`).join("")}${"<span></span>".repeat(lead)}${cells}</div>
-    ${here.length ? `<ul class="key">${here.map(x => `<li class="${x.kind}"><i></i><span>${x.name}<span class="sr">, ${shortDay(x.at)}</span></span><b>${whenIs(x, now)}</b></li>`).join("")}</ul>` : ""}</section>`;
+  const taken = [], place = (row, a, b) => { while (taken.some(t => t[0] === row && a < t[2] && b > t[1])) row += 2; taken.push([row, a, b]); return row; };
+  const col = (row, a, b) => `style="grid-area:${row}/${a + 1}/${row + 1}/${b + 1}"`;
+  const lines = here.map(e => {
+    const a = Math.max(0, (e.at - mon) / DAY), b = Math.min(7, (e.end - mon) / DAY), one = e.end - e.at <= DAY, row = place(2, a, b);
+    const line = `<i class="${e.kind}" ${col(row, a, b)}></i>`;
+    // A short start is named in the next week, where the rest of it is, unless the calendar ends here
+    if (!one && b - a < 3 && !isLast) return line;
+    const [from, to, side] = b - a >= 3 ? [a, b, "wide"] : a > 3 ? [0, 7, "right"] : [0, 7, ""];
+    const pad = side || one && a === 0 ? "" : `;padding-left:calc(${a}/7*100% + 4px)`;
+    return `${line}<p class="${e.kind} ${side}" ${col(place(row + 1, from, to), from, to).replace(/"$/, pad + '"')}>${e.name}<b>${whenIs(e, now)}</b></p>`;
+  }).join("");
+  return `<div class="week">${days}${lines}</div>`;
+}
+function calendarTile(events, now) {
+  const first = (Math.floor(now / DAY) - (new Date(now).getUTCDay() + 6) % 7) * DAY, here = events.filter(e => e.at < first + WEEKS * 7 * DAY), months = [];
+  for (let w = 0; w < WEEKS; w++) {
+    const mon = first + w * 7 * DAY, name = inUTC(mon + 6 * DAY, { month: "long" });
+    if (months.at(-1)?.name !== name) months.push({ name, weeks: "" });
+    months.at(-1).weeks += weekRow(mon, here, now, w === WEEKS - 1);
+  }
+  return `<section class="cal" aria-label="Next two months"><ul class="sr">${here.map(x => `<li>${x.name}, ${shortDay(x.at)}, ${whenIs(x, now)}</li>`).join("")}</ul>
+    ${months.map(m => `<div class="month" aria-hidden="true"><h3>${m.name}</h3><div class="dow">${["M", "T", "W", "T", "F", "S", "S"].map(d => `<span>${d}</span>`).join("")}</div>${m.weeks}</div>`).join("")}</section>`;
 }
 function calendarHTML(now) {
-  const events = eventsAt(now), r = runningAt(now, events), next = events.find(x => x.at > now), last = r ? r.x.end - DAY : next ? next.at : now;
-  const f = new Date(last), months = [0, 1].map(i => Date.UTC(f.getUTCFullYear(), f.getUTCMonth() + i, 1));
+  const events = eventsAt(now), r = runningAt(now, events), next = events.find(x => x.at > now);
   const top = r ? `<div class="live">${dayArc(r, now)}<div><strong>${r.name}</strong><em>${r.sub}</em><small>${r.note}</small><span class="sr">${left(r.to - now).join(" ")} left</span></div></div>`
     : `<div class="idle"><strong>No event right now</strong>${next ? `<p>${next.name} ${next.kind === "new" ? "is" : "starts"} in <b>${left(next.at - now).join(" ")}</b></p>` : ""}</div>`;
-  return top + months.map((m, i) => monthTile(m, events, now, !i)).join("");
+  return top + calendarTile(events, now);
 }
 if (typeof document !== "undefined") {
   const draw = () => { document.getElementById("when").innerHTML = calendarHTML(Date.now()); };
