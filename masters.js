@@ -11,7 +11,7 @@ function drawPicker() {
   $("picker").innerHTML = MASTERS.map(m => {
     const p = state.masters[m.id], g = goalOf(m, p);
     return `<button type="button" data-pick="${m.id}" data-k="pick-${m.id}" aria-pressed="${m.id === state.sel}">
-      ${bust(m)}<strong>${m.name}</strong><small>${p.lv ? `Lv ${p.lv}${g.lv > p.lv ? ` to ${g.lv}` : ""}` : m.role}</small>${g.active ? `<i class="flag" title="In your plan"></i><span class="sr">In your plan</span>` : ""}</button>`;
+      ${bust(m)}${soon(m)}<strong>${m.name}</strong><small>${p.lv ? `Lv ${p.lv}${g.lv > p.lv ? ` to ${g.lv}` : ""}` : m.role}</small>${g.active ? `<i class="flag" title="In your plan"></i><span class="sr">In your plan</span>` : ""}</button>`;
   }).join("");
 }
 
@@ -91,11 +91,12 @@ function drawMaster() {
   const reached = Math.max(g.now[3], 1, ...stepsFor(m, p).filter(s => s.skill === 3).map(s => s.to));
   const opens = m.skills.filter((_, k) => openAt(m, k) > stageOf(p.lv, p.adv) && openAt(m, k) <= g.stage).map(s => `<b>${s.name}</b>`);
 
+  const fresh = short && !document.querySelector("#master .warn"); // it slides in once, not on every change
   $("master").innerHTML = `
     <div class="whobox"><div class="who">
       <div class="dial">${bust(m, "big")}${dial(p.lv, g.lv, p.adv, g.adv)}<span class="dial-lv">${g.lv > p.lv ? `${p.lv} to ${g.lv}` : `Lv ${p.lv}`}</span></div>
       <div class="who-text">
-        <h2>${m.name}</h2><p>${m.title}. Best for ${m.role === "Daily income" || m.role === "Daily chests" ? m.role.toLowerCase() : m.role}.</p>
+        <h2>${m.name}${soon(m, true)}</h2><p>${m.title}. Best for ${m.role === "Daily income" || m.role === "Daily chests" ? m.role.toLowerCase() : m.role}.</p>
         <div class="rels">
           ${relCard("now", "Level now", p.lv < 1 ? "Not settled yet" : STAGES[stageOf(p.lv, p.adv)], p.lv, p.lv <= 0, p.lv >= 100, sides(m, "now", "Level now", p.lv, p.adv))}
           ${relCard("goal", "Goal level", g.lv ? STAGES[g.stage] : "No goal set", g.lv, !g.lv, goalLv >= 100 && (g.lv || !waits), sides(m, "goal", "Goal level", g.lv, g.adv, g.lv === p.lv))}
@@ -119,7 +120,7 @@ function drawMaster() {
 
     <h3>Skills</h3>
     ${drawSkills(m, p, g)}
-    ${short ? `<div class="warn" role="alert"><p>${m.skills[3].name} Lv ${g.sk[3]} also needs ${short} more combined skill ${short === 1 ? "level" : "levels"} on ${m.name}. Until then the plan stops at Lv ${reached}.</p><button type="button" class="btn" data-preset="fix">Raise the cheapest skills</button></div>` : ""}
+    ${short ? `<div class="warn${fresh ? " fresh" : ""}" role="alert"><p>${m.skills[3].name} Lv ${g.sk[3]} also needs ${short} more combined skill ${short === 1 ? "level" : "levels"} on ${m.name}. Until then the plan stops at Lv ${reached}.</p><button type="button" class="btn" data-preset="fix">Raise the cheapest skills</button></div>` : ""}
     ${g.active ? "" : `<p class="sumline">Turn the dial or raise a skill goal to start a plan.</p>`}`;
 }
 

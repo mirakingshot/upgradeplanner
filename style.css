@@ -70,6 +70,9 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
 .picker { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-bottom: 18px; }
 .picker button { position: relative; display: grid; justify-items: center; align-content: start; padding: 9px 2px; border: 0; border-radius: 18px; background: none; line-height: 1.2; }
 .picker .bust { width: 52px; height: 52px; margin-bottom: 6px; }
+/* "Gen 6" on masters that are not out yet, like the nameplates on Home */
+.soon { display: inline-block; margin-left: 8px; padding: 2px 9px 3px; border-radius: 99px; background: linear-gradient(#63407f, #472a66); color: #ffe3ae; font-size: .74rem; font-weight: 600; line-height: 1.25; letter-spacing: 0; white-space: nowrap; vertical-align: middle; box-shadow: inset 0 0 0 1px #e9b673; }
+.picker .soon { position: absolute; z-index: 1; top: 46px; left: 50%; translate: -50%; margin: 0; padding: 1px 7px 2px; font-size: .66rem; box-shadow: inset 0 0 0 1px #e9b673, 0 0 0 2px #fff; }
 .picker strong { font-size: .94rem; font-weight: 500; }
 .picker small { font-size: .76rem; color: var(--mute); }
 .picker button:hover { background: var(--glass-btn); box-shadow: var(--glass-btn-edge); }
@@ -348,6 +351,7 @@ input::placeholder { color: #75688a; font-weight: 400; }
   .levels { padding: 5px; } .levels button { grid-template-columns: 16px minmax(0, 1fr); padding-inline: 7px; } .levels small { display: grid; } .levels button:first-child small { display: block; }
 }
 .warn { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 14px 18px; border-radius: 18px; background: var(--rose-s); color: #74203a; }
+.warn .btn { background: var(--rose); box-shadow: 0 5px 13px rgba(163,47,81,.26); } .warn .btn:hover:not(:disabled) { background: #8a2443; }
 .sumline { margin-top: 16px; padding: 0 4px; color: var(--mute); }
 
 /* ---- masters summary: items beside what is needed, then one row per master ---- */
@@ -407,6 +411,7 @@ input::placeholder { color: #75688a; font-weight: 400; }
 .pp-row .ico { grid-row: 1 / 3; width: 40px; height: 40px; padding: 6px; }
 .pp-row small { grid-column: 2 / -1; }
 .pp-row .short { color: var(--rose); } .pp-row .ok { color: var(--green); }
+@keyframes warn-in { from { opacity: 0; transform: translateY(40px); } }
 @keyframes pill-in { from { opacity: 0; transform: translateY(-14px) scale(.9); } }
 @keyframes pop-in { from { opacity: 0; transform: scale(.88) translateY(-6px); } }
 
@@ -476,6 +481,11 @@ footer a { color: var(--violet-d); }
   html:root { scroll-padding-top: calc(72px + env(safe-area-inset-top)); }
   #master { scroll-margin-top: 8px; }
   .plan-pill { top: calc(14px + env(safe-area-inset-top)); right: 14px; }
+  /* The missing skill levels float at the bottom of the screen, and the page gets room to scroll past them */
+  .warn { position: fixed; z-index: 4; inset: auto 12px calc(12px + env(safe-area-inset-bottom)); gap: 10px; margin: 0; padding: 14px 16px; border-radius: 24px; font-size: .95rem; line-height: 1.4; box-shadow: 0 10px 28px rgba(86,28,58,.32); }
+  .warn .btn { flex: 1; }
+  .warn.fresh { animation: warn-in .45s cubic-bezier(.34, 1.4, .64, 1); }
+  main:has(.warn) { padding-bottom: calc(180px + env(safe-area-inset-bottom)); }
   .pp-more { width: calc(100vw - 28px); }
   main > section { margin-bottom: 16px; }
   /* What is running now, then the plan, then the months */
@@ -493,4 +503,4 @@ footer a { color: var(--violet-d); }
   .quick { margin: 0; display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
 }
 @media (max-width: 380px) { .need .ico { display: none; } }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } .seeds, .fireflies { display: none; } .puff i, .clump { animation: none; } .plan-pill, .pp-more { animation: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } .seeds, .fireflies { display: none; } .puff i, .clump { animation: none; } .plan-pill, .pp-more, .warn.fresh { animation: none; } }

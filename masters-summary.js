@@ -30,7 +30,7 @@ function drawMine(steps) {
       const m = byId[id], p = state.masters[id], g = goalOf(m, p), more = comboShort(m, p);
       const skills = m.skills.map((s, i) => g.sk[i] > g.now[i] ? `<span>${s.name} ${g.now[i]} to ${g.sk[i]}</span>` : "").join("");
       const cost = Object.fromEntries(costItems(costOf(steps.filter(s => s.id === id))).map(x => [x[0], x]));
-      return `<li><a href="masters-edit.html#${id}">${bust(m)}<span class="mine-who"><strong>${m.name}</strong>${g.lv ? `<em>${planned(p, g)}</em>` : ""}${skills ? `<small>${skills}</small>` : ""}${more ? `<small class="short">${m.skills[3].name} needs ${more} more combined skill ${more === 1 ? "level" : "levels"}</small>` : ""}</span>
+      return `<li><a href="masters-edit.html#${id}">${bust(m)}<span class="mine-who"><strong>${m.name}${soon(m)}</strong>${g.lv ? `<em>${planned(p, g)}</em>` : ""}${skills ? `<small>${skills}</small>` : ""}${more ? `<small class="short">${m.skills[3].name} needs ${more} more combined skill ${more === 1 ? "level" : "levels"}</small>` : ""}</span>
         <span class="mine-cost">${["Emblems", "Affinity", "Manuscripts", "Learning"].map(n => cost[n] ? `<span><img src="images/${cost[n][1]}" alt="${n}"><b>${cost[n][2]}</b></span>` : "<span></span>").join("")}</span><i class="next" aria-hidden="true"></i></a></li>`;
     }).join("")}</ul>`;
 }

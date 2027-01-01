@@ -29,6 +29,14 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } c
 /* ---- small pieces ---- */
 const noBust = new Set(); // masters without a picture yet show their initial
 const bust = (m, cls = "") => `<span class="bust ${cls}" data-id="${m.id}"><b aria-hidden="true">${m.name[0]}</b>${noBust.has(m.id) ? "" : `<img src="images/${m.id}.webp" alt="" onerror="noBust.add('${m.id}');this.remove()">`}</span>`;
+// Masters that are not out yet get a badge, which goes away by itself on release day (00:00 UTC, same date as the home calendar)
+const SOON = { olander: ["Gen 6", Date.UTC(2027, 1, 1)], catherine: ["Gen 6", Date.UTC(2027, 1, 1)] };
+const soon = (m, long) => {
+  const [gen, at] = SOON[m.id] || [];
+  if (!at || Date.now() >= at) return "";
+  const day = new Date(at).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+  return `<span class="soon" title="Releases with ${gen} on ${day}">${gen}${long ? `, ${day}` : ""}</span>`;
+};
 const icon = f => f ? `<img class="ico" src="images/${f}" alt="">` : `<span class="ico" aria-hidden="true"></span>`;
 function time(sec) {
   const min = Math.ceil(sec / 60), d = Math.floor(min / 1440), h = Math.floor(min % 1440 / 60), r = min % 60;
